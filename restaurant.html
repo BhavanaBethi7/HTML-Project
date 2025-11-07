@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Website</title>
+    <link rel="stylesheet" href="color.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+</head>
+<body>
+    <header class="top-bar">
+        <div class="brand">
+        </div>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="#cuisines">Menu</a></li>
+                <li><a href="#order">Order Now</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+                <input type="text" class="search-bar" placeholder="Search...">
+            </ul>
+        </nav>
+    </header>
+        <div class="container">
+          <img src="logo.jpg" >
+          <div class="text">
+            <h2>వంటిల్లు<br>
+            -Taste the Tradition</h2>
+          </div> 
+        </div>
+        <div class="background"></div>
+        <section id="cuisines">
+        <div class="header">
+            <h1>CUISINES</h1>
+        </div>
+        <div class="image-container">
+        <div class="menu-section">
+            <img src="si.jpg" width="300px" height="200px">
+            <h2>South Indian</h2>  <div class="button-container">
+                <button class="button">See More</button>
+            </div>
+        </div>
+        <div class="menu-section">
+            <img src="ni.jpg" width="100%" height="200px">
+            <h2>North Indian</h2> <div class="button-container">
+                <button class="button">See More</button>
+            </div>
+        </div>
+            <div class="menu-section">
+                <img src="i.jpg" width="100%" height="200px">
+                <h2>Italian Cuisine</h2> <div class="button-container">
+                    <button class="button">See More</button>
+                </div>
+            </div>
+            <div class="menu-section">
+                <img src="m.jpg" width="100%" height="200px">
+                <h2>Mexican Cuisine</h2> <div class="button-container">
+                    <button class="button" >See More</button>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <img src="j.jpg" width="100%" height="200px">
+                <h2>Japanese Cuisine</h2> <div class="button-container">
+                    <button class="button" >See More</button>
+                </div>
+            </div>
+        </div>
+    </section><br><br>
+
+        <section id="gallery">
+            <div class="gallery"><h1>AMBIENCE</h1></div>
+            <div class="slider-container">
+                <div class="slider-images">
+                    <img src="image.jpg" alt="Image 1" width="500px" height="500px">
+                    <img src="image2.jpg" alt="Image 2" width="500px" height="500px">
+                    <img src="image3.jpg" alt="Image 3" width="500px" height="500px">
+                </div>
+                <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+                <button class="next" onclick="moveSlide(1)">&#10095;</button>
+            </div>
+        </section>
+        <section id="contact">
+            <div class="footer">
+                <div class="contact-info">
+                    <h3>Contact Us</h3>
+                    <p><strong>📞Phone:</strong> 9562812625</p>
+                    <p><strong>📍Address:</strong> Vantillu, Banjara Hills, FC </p>
+                </div>
+        
+                
+                <div class="social-media">
+                    <h3>Follow Us</h3>
+                    <a href="https://www.facebook.com/yourpage" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://twitter.com/yourhandle" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/yourhandle" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/yourprofile" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.youtube.com/channel/yourchannel" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        
+        </section>
+        <script>
+            // ===== Slider Functionality =====
+            let currentSlide = 0;
+            
+            function showSlide(index) {
+                const slides = document.querySelectorAll('.slider-images img');
+                const totalSlides = slides.length;
+            
+                // Ensure index wraps around
+                currentSlide = (index + totalSlides) % totalSlides;
+            
+                // Move slider
+                const slider = document.querySelector('.slider-images');
+                const slideWidth = slides[0].clientWidth;
+                slider.style.transform = `translateX(-${currentSlide * slideWidth}px)`;
+            }
+            
+            function moveSlide(direction) {
+                showSlide(currentSlide + direction);
+            }
+            
+            // Initialize slider
+            window.addEventListener('load', () => {
+                showSlide(0);
+                window.addEventListener('resize', () => showSlide(currentSlide)); // Recalculate on resize
+            });
+            
+            // ===== Search Bar Filter =====
+            document.querySelector('.search-bar').addEventListener('input', function () {
+                const searchValue = this.value.toLowerCase();
+                const menuSections = document.querySelectorAll('.menu-section');
+            
+                menuSections.forEach(section => {
+                    const title = section.querySelector('h2').textContent.toLowerCase();
+                    section.style.display = title.includes(searchValue) ? '' : 'none';
+                });
+            });
+            </script>
+            
+</body>
+</html>
